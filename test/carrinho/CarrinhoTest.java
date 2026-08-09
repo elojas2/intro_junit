@@ -22,10 +22,9 @@ public class CarrinhoTest {
 		item1 	 = new Produto("item 1", 100.00);
 		item2 	 = new Produto("item 2", 20.00);
 	}
-	
 
 	// Testes
-	
+
 	// Teste para adição de itens
 	@Test
 	public void testAdicionarItem() {
@@ -33,7 +32,7 @@ public class CarrinhoTest {
 		carrinho.addItem(item2);
 		assertEquals(2, carrinho.getQtdeItems());
 	}
-	
+
 	// Teste para remoção de itens
 	@Test
 	public void testRemoverItem() throws ProdutoNaoEncontradoException {
@@ -42,7 +41,7 @@ public class CarrinhoTest {
 		carrinho.removeItem(item1);
 		assertEquals(1, carrinho.getQtdeItems());
 	}
-	
+
 	// Teste para calculo total dos itens
 	@Test public void testCalculaValorTotal() {
 		carrinho.addItem(item1);
