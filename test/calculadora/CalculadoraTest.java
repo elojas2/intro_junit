@@ -21,7 +21,7 @@ public class CalculadoraTest {
 		calc = new Calculadora();
 	}
 	
-	@DisplayName("Testa a soma de dois n�meros")
+	@DisplayName("Testa a soma de dois números")
 	@Test
 	public void testSomaDoisNumeros() {
 		int soma = calc.soma(4, 5);		
@@ -38,7 +38,7 @@ public class CalculadoraTest {
 	public void testDivisaoPorZero() {
 		try {
 			int divisao = calc.divisao(8, 0);
-			fail("Exce��o n�o lan�ada");
+			fail("Exceção não lançada");
 		}catch (ArithmeticException e) {
 			assertEquals("/ by zero", e.getMessage());
 		}		
@@ -49,5 +49,37 @@ public class CalculadoraTest {
 		assertThrows(ArithmeticException.class,
 				() -> calc.divisao(8, 0));
 	}
-
+	
+	// Meus testes
+	
+	// Teste para a função de multiplicação
+	@Test
+	public void testMultiplicacaoDoisNumeros() {
+		int multiplicacao = calc.multiplicacao(2, 3);
+		assertTrue(multiplicacao == 6);
+	}
+	
+	// Teste da função de somatorio
+	@Test
+	public void testSomatorio() {
+		int somatorio = calc.somatoria(10);
+		assertTrue(somatorio == 55);
+	}
+	
+	// Testes da função compara (maior, menor e igual)
+	@Test
+	public void testComparaNumeroMaior() {
+		int compara = calc.compara(5, 2);
+		Assertions.assertEquals(1, compara);
+	}
+	@Test
+	public void testComparaNumeroMenor() {
+		int compara = calc.compara(2, 5);
+		Assertions.assertEquals(-1, compara);
+	}
+	@Test
+	public void testComparaNumeroIgual() {
+		int compara = calc.compara(5, 5);
+		Assertions.assertEquals(0, compara);
+	}
 }
